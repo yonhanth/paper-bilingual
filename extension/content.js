@@ -19,7 +19,7 @@
     section{width:246px;background:#fcfefd;border:1px solid #bad2cc;border-radius:12px;padding:12px 14px;box-shadow:0 4px 25px #0002}
     header{display:flex;justify-content:space-between;align-items:center}strong{font-size:13px}small{font-size:10px;color:#657b76}
     p{margin:8px 0;overflow-wrap:anywhere;max-height:90px;overflow:auto}button{font:inherit;background:#edf5f2;border:1px solid #c6d9d2;border-radius:6px;color:#245f52;padding:4px 8px;cursor:pointer}nav{display:flex;gap:6px}
-    </style><section><header><strong>論文 英日併記</strong><small>ローカルAPI</small></header><p role="status">接続を確認しています…</p><nav><button id="pause">一時停止</button><button id="retry">再試行</button><button id="settings">設定</button></nav></section>`;
+    </style><section><header><strong>論文日英併記化Prj</strong><small>ローカルAPI</small></header><p role="status">接続を確認しています…</p><nav><button id="pause">一時停止</button><button id="retry">再試行</button><button id="settings">設定</button></nav></section>`;
   const status = shadow.querySelector('[role=status]');
   const pauseButton = shadow.querySelector('#pause');
   function say(text) { status.textContent = text; }
@@ -275,7 +275,7 @@
     document.documentElement.append(control);
     // T&F の図は遅延読み込みなので、印刷で空白にならないよう先に読み込ませる。
     if (location.hostname === 'www.tandfonline.com') for (const img of document.querySelectorAll('.figureView img[loading=lazy]')) img.loading = 'eager';
-    if (!cfg.configured) { paused = true; pauseButton.textContent = '再開'; say('設定で翻訳APIを接続すると、自動で英日併記します。'); }
+    if (!cfg.configured) { paused = true; pauseButton.textContent = '再開'; say('設定で翻訳APIを接続すると、自動で日本語訳を併記します。'); }
     const observer = new MutationObserver(changes => {
       let changed = false;
       for (const change of changes) {

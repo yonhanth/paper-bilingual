@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "論文 英日併記",
+  "name": "論文日英併記化Prj",
   "version": "0.3.0",
   "description": "ScienceDirect・arXiv・Taylor & Francisの原文直下に、手元のMacで翻訳した日本語を併記します。",
   "permissions": [
@@ -14,7 +14,7 @@
   },
   "options_page": "options.html",
   "action": {
-    "default_title": "英日併記の設定",
+    "default_title": "論文日英併記化Prj の設定",
     "default_popup": "options.html"
   },
   "content_scripts": [
