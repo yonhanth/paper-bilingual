@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "論文 英日併記",
+  "version": "0.3.0",
+  "description": "ScienceDirect・arXiv・Taylor & Francisの原文直下に、手元のMacで翻訳した日本語を併記します。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "英日併記の設定",
+    "default_popup": "options.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.sciencedirect.com/science/article/*",
+        "https://arxiv.org/html/*",
+        "https://www.tandfonline.com/doi/full/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

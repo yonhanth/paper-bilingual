@@ -1,0 +1,8 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>論文 英日併記 · 接続設定</title>
+<style>body{font:14px/1.7 system-ui,sans-serif;background:#f4f7f5;color:#203d34;min-width:350px;max-width:620px;margin:24px auto;padding:20px}h1{font-size:21px}label{display:block;margin:16px 0 6px}input[type=url],input[type=password]{box-sizing:border-box;width:100%;padding:9px;border:1px solid #b8ccc2;border-radius:6px;font:inherit}button{background:#216d59;color:white;border:0;border-radius:6px;padding:10px 18px;font:inherit;cursor:pointer}button.secondary{background:#e0eae5;color:#245442;margin-left:6px}small{color:#61756c}#status{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<h1>論文 英日併記</h1><p>論文を開くと、原文の下に日本語を表示します。画像・数式はそのままです。</p>
+<form id="form"><small>server/data/api-token.txt の中身を貼り付けてください。</small>
+<label>APIキー<input id="token" type="password" required autocomplete="off"></label>
+<label><input id="enabled" type="checkbox"> ScienceDirect・Taylor &amp; Francis・arXivの論文を自動で英日併記する</label>
+<p><button type="submit">保存して接続確認</button><button id="test" class="secondary" type="button">保存済みのキーで確認</button></p></form>
+<p id="status" role="status"></p><small>原文は手元のMac（127.0.0.1:18787）にだけ送信します。大学のログイン情報やCookieは送信しません。設定後は論文ページを再読み込みしてください。</small><script src="options.js"></script></html>

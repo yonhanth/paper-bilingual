@@ -1,0 +1,96 @@
+.pb-ja-block {
+  display: block;
+  margin: .25em 0 .7em !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: inherit;
+  font-family: system-ui, -apple-system, "Noto Sans JP", sans-serif;
+  font-size: .92em;
+  font-weight: 400;
+  line-height: 1.65 !important;
+  white-space: pre-wrap;
+  text-align: left;
+}
+.pb-ja-block math, .pb-ja-block mjx-container { white-space: normal; }
+@media print {
+  #paper-bilingual-control { display: none !important; }
+  .pb-ja-block { break-inside: avoid; }
+  /* 印刷時は本文だけを紙幅いっぱいに出す（印は content.js が印刷直前に付け、直後に外す） */
+  [data-pb-print=hide] { display: none !important; }
+  html:has([data-pb-print=root]), body:has([data-pb-print=root]) {
+    width: auto !important; min-width: 0 !important; max-width: none !important;
+    margin: 0 !important; padding: 0 !important;
+  }
+  [data-pb-print=path], [data-pb-print=root] {
+    display: block !important; position: static !important; float: none !important;
+    width: auto !important; min-width: 0 !important; max-width: none !important;
+    margin: 0 !important; padding: 0 !important; left: auto !important; transform: none !important;
+    flex: none !important; columns: auto !important;
+  }
+  [data-pb-print=root] img, [data-pb-print=root] figure, [data-pb-print=root] table {
+    max-width: 100% !important; height: auto !important;
+  }
+
+  /* ---- 組版：英文は Charter（セリフ）、訳文はヒラギノ角ゴ、見出しはサンセリフ ---- */
+  [data-pb-print=root] {
+    --pb-serif: "Charter", "Iowan Old Style", Georgia, "Hiragino Mincho ProN", serif;
+    --pb-sans: "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+    font-family: var(--pb-serif) !important;
+    color: #111 !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  [data-pb-print=root] :is(p, li, dd, dt, td, th, div, span, a, em, i, b, strong, sup, sub, figcaption, caption):not(mjx-container, mjx-container *, .MathJax, .MathJax *, math, math *, .katex, .katex *, .pb-ja-block, .pb-ja-block *, #pb-print-head *) {
+    font-family: var(--pb-serif) !important;
+  }
+  [data-pb-print=root] :is(p, li, dd, .u-margin-s-bottom, div[id^=sp], .ltx_p):not(.pb-ja-block, .pb-ja-block *) {
+    font-size: 10pt !important; line-height: 1.55 !important; color: #111 !important;
+    text-align: justify; hyphens: auto; orphans: 3; widows: 3;
+  }
+  [data-pb-print=root] a { color: inherit !important; text-decoration: none !important; }
+
+  /* 訳文：原文のすぐ下に、細い罫で区切った一段小さいゴシック */
+  [data-pb-print=root] .pb-ja-block {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif !important;
+    font-size: 8.8pt !important; line-height: 1.75 !important; color: #3a3a3a !important;
+    margin: 3pt 0 9pt !important; padding: 0 0 0 7pt !important;
+    border-left: 1.2pt solid #b9c7c3 !important;
+    text-align: justify;
+  }
+  /* 訳文内の別行立て数式は原文側と重複するので省く（インライン数式は残す） */
+  .pb-ja-block :is(.display, .ltx_equation, .ltx_equationgroup, mjx-container[display="true"]) { display: none !important; }
+
+  /* 見出し */
+  [data-pb-print=root] :is(h2, h3, h4, .ltx_title_section, .ltx_title_subsection, .ltx_title_abstract) {
+    font-family: var(--pb-sans) !important; font-weight: 700 !important; color: #000 !important;
+    break-after: avoid; page-break-after: avoid; margin: 14pt 0 4pt !important; line-height: 1.3 !important;
+  }
+  [data-pb-print=root] :is(h2, .ltx_title_section, .ltx_title_abstract) { font-size: 12.5pt !important; }
+  [data-pb-print=root] :is(h3, h4, .ltx_title_subsection) { font-size: 10.5pt !important; }
+  [data-pb-print=root] :is(h2, h3, h4) + .pb-ja-block { font-weight: 600; border-left: 0 !important; padding-left: 0 !important; margin-top: 0 !important; }
+
+  /* 図表 */
+  [data-pb-print=root] :is(figure, .figure, .figureView, .tableView, .tables, .ltx_figure, .ltx_table) { break-inside: avoid; margin: 10pt 0 !important; }
+  [data-pb-print=root] :is(figure, .figure, .figureView, .ltx_figure) img { display: block; margin: 0 auto; max-height: 115mm !important; width: auto !important; }
+  [data-pb-print=root] :is(figcaption, .caption, .ltx_caption, .captionText):not(.pb-ja-block, .pb-ja-block *),
+  [data-pb-print=root] :is(figcaption, .caption, .ltx_caption, .captionText) :not(.pb-ja-block, .pb-ja-block *, mjx-container *, math *) {
+    font-family: var(--pb-sans) !important; font-size: 8.5pt !important; line-height: 1.45 !important;
+  }
+  [data-pb-print=root] table { border-collapse: collapse; font-size: 8.5pt !important; }
+
+  /* 冒頭の書誌情報 */
+  #pb-print-head {
+    display: block !important; margin: 0 0 14pt !important; padding: 0 0 10pt !important;
+    border-bottom: .8pt solid #111; break-after: avoid;
+  }
+  #pb-print-head .pb-ph-meta {
+    font: 500 8pt/1.4 var(--pb-sans) !important; letter-spacing: .04em; color: #555; margin-bottom: 6pt;
+  }
+  #pb-print-head .pb-ph-title {
+    font: 700 17pt/1.25 var(--pb-serif) !important; color: #000; margin-bottom: 6pt;
+  }
+  #pb-print-head .pb-ph-authors {
+    font: 400 9.5pt/1.45 var(--pb-sans) !important; color: #222;
+  }
+}
+#pb-print-head { display: none; }
